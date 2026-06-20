@@ -36,7 +36,7 @@ interface MealDao {
     @Query("SELECT * from meals WHERE meal_type_id = :mealTypeID AND substr(creation_date, 1, 10) = substr(:date, 1, 10)")
     suspend fun getMealTypeMeals(mealTypeID: Int, date: String): MutableList<Meal>
 
-    @Query("SELECT * FROM meals WHERE creation_date LIKE '%' || substr(:date, 1, 10) || '%'")
+    @Query("SELECT * FROM meals WHERE :date IS NULL OR creation_date LIKE '%' || substr(:date, 1, 10) || '%'")
     suspend fun getMeals(date: String? = null): List<Meal>
 
     @Query("SELECT * FROM meals WHERE server_id = -1")
